@@ -1,6 +1,6 @@
 # Simulator delivery
 
-`index.html` is the public simulator with embedded artwork, styles, training
+`index.html` is the public simulator with embedded artwork, audio stems, styles, training
 configuration, and application code. Practice mixes use browser local storage.
 
 The header’s **Lock** link points to `../index.html`, the PIN lock screen.

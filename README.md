@@ -7,7 +7,7 @@ A standalone public training website with exactly two pages:
 
 Entering the correct PIN opens the simulator directly. Its **Lock** link returns to the lock screen. Both pages use the supplied Highlands logo and the simulator’s blue training palette. There is no intermediate landing page.
 
-This is an independent browser training simulation with no audio processing or connection to physical equipment.
+This is an independent browser training simulation. It plays bundled practice stems through an in-browser mixer and has no connection to physical equipment.
 
 ## Local preview and build
 
@@ -31,7 +31,7 @@ The PIN is `4700`, configured as a four-digit string in `assets/site-config.js`.
 
 ## Simulator delivery and updates
 
-The self-contained simulator is at `simulator/index.html`. Styles, code, training configuration, logo, and product photo are embedded. There are no companion files or remote runtime dependencies.
+The self-contained simulator is at `simulator/index.html`. Styles, code, training configuration, logo, product photo, and 64 practice audio stems are embedded, making the file about 23 MB. Anyone who can open the public page can extract the stems. There are no companion files or remote runtime dependencies.
 
 To update:
 
