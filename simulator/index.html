@@ -325,6 +325,12 @@ button:focus-visible,a:focus-visible{outline-color:#a5d7f4}
 /* Keep navigation usable on narrow phones. */
 .header-actions .quiet:not([hidden]){min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:360px){.app-header{grid-template-columns:1fr}.app-header .brand{grid-column:1;grid-row:1}.app-header h1{grid-column:1;grid-row:2}.app-header .header-actions{grid-column:1;grid-row:3;justify-content:flex-start;gap:20px}}
+.workspace-heading{flex-direction:column;align-items:center;gap:14px}
+.transport{display:flex;gap:10px}
+.transport-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:112px;min-height:44px;padding:0 18px;border:1px solid #415a6b;border-radius:6px;background:#152631;color:#eef5f8;font-size:15px}
+.transport-button svg{width:14px;height:14px;fill:currentColor}
+.transport-button:not([aria-disabled="true"]):hover{background:#1d3a4d;border-color:#70bfda}
+.transport-button[aria-disabled="true"]{opacity:.45;cursor:default}
 
 .recording-exit{display:none}
 .recording-view{background:#101418}
@@ -369,10 +375,10 @@ button:focus-visible,a:focus-visible{outline-color:#a5d7f4}
 }
 </style></head>
 <body id="top">
-  <header class="app-header"><a class="brand" href="#top" aria-label="Highlands Production"><img class="highlands-logo" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBoZWlnaHQ9Ijc2IiB2aWV3Qm94PSIwIDAgOTEgNzYiIHdpZHRoPSI5MSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJtOC44Njk2MiA3NmMtNi43MDk5NSAwLTEwLjk3OTkxLTcuMjk0NC03Ljc5MjkxLTEzLjMwMTlsMjYuOTk4ODktNTAuODk5MmMzLjk3ODMtNy40OTY5MyAxMC4zMjU3LTExLjc5ODkgMTcuNDI0Ny0xMS43OTg5IDcuMDk4OSAwIDEzLjQ0MiA0LjMwMTk3IDE3LjQyMDIgMTEuNzk4OWwyNy4wMDMzIDUwLjg5OTJjMy4xODcgNi4wMDc1LTEuMDg3MyAxMy4zMDE5LTcuNzkyOSAxMy4zMDE5eiIgZmlsbD0iIzA2MzU0YiIvPjxwYXRoIGQ9Im03Ny42MzExIDY3Ljc5NjdjLTEuMTc1OCAwLTIuMjU4OC0uNjU3LTIuODE1OC0xLjcxbC0yMy4wMjk1LTQzLjQwNjdjLTEuNjE3OC0yLjk4OC0zLjc5Ny00LjQ3My02LjI4NTYtNC40NzMtMS42ODg1IDAtMy4yODg3Ljc0MjUtNC42MzI0IDIuMTUxbC0uNzE2MS43NDcgMS4wMTIyLjE2NjVjMy44NDU3LjYzOSA3LjI0OTMgMy40MTEgOS41Nzg3IDcuODAyOWwxOS42OTY3IDM3LjEyMDNjLjM4NDYuNzI0NS0uMTMyNiAxLjYwMi0uOTM3MSAxLjYwMmgtMy45Mzg0Yy0xLjE3NTggMC0yLjI1ODgtLjY1Ny0yLjgxNTctMS43MWwtMTYuOTkxNS0zMi4wMzA4Yy0xLjUwNzMtMi44NDQtMy43OTctNC40NzMtNi4yODU2LTQuNDczLTEuNjg4NSAwLTMuMjg4Ny43NDI1LTQuNjMyNCAyLjE0NjVsLS43MTYxLjc0NyAxLjAxMjIuMTY2NWMzLjg0NTYuNjM5IDcuMjQ5MiAzLjQxMSA5LjU3ODcgNy43OTg1bDEzLjY1ODYgMjUuNzQ0M2MuMzg0Ni43MjQ1LS4xMzI2IDEuNjAyLS45MzcxIDEuNjAyaC0zLjkzODRjLTEuMTc1OCAwLTIuMjU4OC0uNjU3LTIuODE1Ny0xLjcxbC0xMC45NTc5LTIwLjY1MDRjLTEuNTA3My0yLjg0NC0zLjgwMTQtNC40NzI5LTYuMjg1Ni00LjQ3MjktMS42ODg1IDAtMy4yODg2Ljc0MjUtNC42MzY4IDIuMTUxbC0uNzE2MS43NDY5IDEuMDEyMy4xNjY1YzMuODQ1Ni42MzkgNy4yNDkyIDMuNDA2NSA5LjU3ODYgNy44MDNsNy42MjUgMTQuMzY4NGMuMzg0NS43MjQ1LS4xMzI2IDEuNjAyLS45MzcxIDEuNjAyaC0zLjkzODVjLTEuMTc1NyAwLTIuMjU4Ny0uNjU3LTIuODE1Ny0xLjcxbC00LjkxOTctOS4yNzQ0Yy0xLjUwNzMtMi44NDQtMy44MDE0LTQuNDczLTYuMjg1Ni00LjQ3M3MtNC43NTE4IDEuNjExLTYuMjU5MSA0LjQyMzVsLTQuOTQ2MyA5LjMyMzljLS41NTY5IDEuMDUzLTEuNjM5OSAxLjcxLTIuODE1NyAxLjcxaC0zLjkzODRjLS44MDg5MSAwLTEuMzIxNjYtLjg3NzUtLjkzNzEtMS42MDJsMjUuNzMwMy00OC41MDA3YzIuNjc0My01LjA0NDQgNi43ODUxLTcuOTQyNDMgMTEuMjc2MS03Ljk0MjQzczguNTk3NCAyLjg5MzUzIDExLjI3NiA3Ljk0MjQzbDI1LjczMDQgNDguNTAwN2MuMzg0NS43MjQ1LS4xMzI3IDEuNjAyLS45MzcxIDEuNjAyaC0zLjkzODV6IiBmaWxsPSIjYTVkN2Y0Ii8+PC9zdmc+" alt=""><span>Highlands Production</span></a><h1>Livemix Pro Simulator</h1><div class="header-actions"><a class="quiet" href="../index.html">Lock</a><button id="open-audio" class="quiet">Load stems</button><button id="play-audio" class="quiet" disabled>Play stems</button><button id="recording-view" class="quiet">Recording View</button><button id="evidence-button" class="quiet">Fidelity & controls</button><button id="reset-button" class="quiet">Reset practice</button></div></header>
+  <header class="app-header"><a class="brand" href="#top" aria-label="Highlands Production"><img class="highlands-logo" src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBoZWlnaHQ9Ijc2IiB2aWV3Qm94PSIwIDAgOTEgNzYiIHdpZHRoPSI5MSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJtOC44Njk2MiA3NmMtNi43MDk5NSAwLTEwLjk3OTkxLTcuMjk0NC03Ljc5MjkxLTEzLjMwMTlsMjYuOTk4ODktNTAuODk5MmMzLjk3ODMtNy40OTY5MyAxMC4zMjU3LTExLjc5ODkgMTcuNDI0Ny0xMS43OTg5IDcuMDk4OSAwIDEzLjQ0MiA0LjMwMTk3IDE3LjQyMDIgMTEuNzk4OWwyNy4wMDMzIDUwLjg5OTJjMy4xODcgNi4wMDc1LTEuMDg3MyAxMy4zMDE5LTcuNzkyOSAxMy4zMDE5eiIgZmlsbD0iIzA2MzU0YiIvPjxwYXRoIGQ9Im03Ny42MzExIDY3Ljc5NjdjLTEuMTc1OCAwLTIuMjU4OC0uNjU3LTIuODE1OC0xLjcxbC0yMy4wMjk1LTQzLjQwNjdjLTEuNjE3OC0yLjk4OC0zLjc5Ny00LjQ3My02LjI4NTYtNC40NzMtMS42ODg1IDAtMy4yODg3Ljc0MjUtNC42MzI0IDIuMTUxbC0uNzE2MS43NDcgMS4wMTIyLjE2NjVjMy44NDU3LjYzOSA3LjI0OTMgMy40MTEgOS41Nzg3IDcuODAyOWwxOS42OTY3IDM3LjEyMDNjLjM4NDYuNzI0NS0uMTMyNiAxLjYwMi0uOTM3MSAxLjYwMmgtMy45Mzg0Yy0xLjE3NTggMC0yLjI1ODgtLjY1Ny0yLjgxNTctMS43MWwtMTYuOTkxNS0zMi4wMzA4Yy0xLjUwNzMtMi44NDQtMy43OTctNC40NzMtNi4yODU2LTQuNDczLTEuNjg4NSAwLTMuMjg4Ny43NDI1LTQuNjMyNCAyLjE0NjVsLS43MTYxLjc0NyAxLjAxMjIuMTY2NWMzLjg0NTYuNjM5IDcuMjQ5MiAzLjQxMSA5LjU3ODcgNy43OTg1bDEzLjY1ODYgMjUuNzQ0M2MuMzg0Ni43MjQ1LS4xMzI2IDEuNjAyLS45MzcxIDEuNjAyaC0zLjkzODRjLTEuMTc1OCAwLTIuMjU4OC0uNjU3LTIuODE1Ny0xLjcxbC0xMC45NTc5LTIwLjY1MDRjLTEuNTA3My0yLjg0NC0zLjgwMTQtNC40NzI5LTYuMjg1Ni00LjQ3MjktMS42ODg1IDAtMy4yODg2Ljc0MjUtNC42MzY4IDIuMTUxbC0uNzE2MS43NDY5IDEuMDEyMy4xNjY1YzMuODQ1Ni42MzkgNy4yNDkyIDMuNDA2NSA5LjU3ODYgNy44MDNsNy42MjUgMTQuMzY4NGMuMzg0NS43MjQ1LS4xMzI2IDEuNjAyLS45MzcxIDEuNjAyaC0zLjkzODVjLTEuMTc1NyAwLTIuMjU4Ny0uNjU3LTIuODE1Ny0xLjcxbC00LjkxOTctOS4yNzQ0Yy0xLjUwNzMtMi44NDQtMy44MDE0LTQuNDczLTYuMjg1Ni00LjQ3M3MtNC43NTE4IDEuNjExLTYuMjU5MSA0LjQyMzVsLTQuOTQ2MyA5LjMyMzljLS41NTY5IDEuMDUzLTEuNjM5OSAxLjcxLTIuODE1NyAxLjcxaC0zLjkzODRjLS44MDg5MSAwLTEuMzIxNjYtLjg3NzUtLjkzNzEtMS42MDJsMjUuNzMwMy00OC41MDA3YzIuNjc0My01LjA0NDQgNi43ODUxLTcuOTQyNDMgMTEuMjc2MS03Ljk0MjQzczguNTk3NCAyLjg5MzUzIDExLjI3NiA3Ljk0MjQzbDI1LjczMDQgNDguNTAwN2MuMzg0NS43MjQ1LS4xMzI3IDEuNjAyLS45MzcxIDEuNjAyaC0zLjkzODV6IiBmaWxsPSIjYTVkN2Y0Ii8+PC9zdmc+" alt=""><span>Highlands Production</span></a><h1>Livemix Pro Simulator</h1><div class="header-actions"><a class="quiet" href="../index.html">Lock</a><button id="open-audio" class="quiet">Load stems</button><button id="recording-view" class="quiet">Recording View</button><button id="evidence-button" class="quiet">Fidelity & controls</button><button id="reset-button" class="quiet">Reset practice</button></div></header>
   <main>
     <aside class="lesson-panel"><h2>Training Area</h2><p class="intro">Practice using the Livemix system at your convenience.</p><button class="practice-mode active" id="free-mode"><span>Free Practice</span><small>Explore at your own pace</small></button><h3 class="section-label">Guided Workflows</h3><nav id="lessons" aria-label="Guided Workflows"></nav></aside>
-    <section class="workspace" aria-label="Virtual personal mixer"><div class="workspace-heading"><h2>Livemix Pro Solo</h2></div>
+    <section class="workspace" aria-label="Virtual personal mixer"><div class="workspace-heading"><h2>Livemix Pro Solo</h2><div class="transport" role="group" aria-label="Practice audio"><button id="play-audio" class="transport-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>Play</span></button><button id="pause-audio" class="transport-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><span>Pause</span></button></div></div>
       <div class="device" tabindex="-1"><div class="device-top"><span class="device-logo">livemix</span><span class="device-model">DIGITAL<span>AUDIO</span><small>LABS</small></span></div>
         <div class="display-bezel"><div class="lcd-wrap"><div id="screen" class="lcd" aria-label="Mixer touchscreen"></div></div></div>
         <div class="physical-panel">
@@ -2065,12 +2071,16 @@ function audioEngine(){
  }
  return trainerAudio;
 }
+function audioPlaying(){
+ return Boolean(trainerAudio?.sources.length)&&trainerAudio.context.state==='running';
+}
 function updateTransport(){
- const button=$('#play-audio');
- const started=Boolean(trainerAudio?.sources.length);
- const playing=started&&trainerAudio.context.state==='running';
- button.textContent=playing?'Pause':started?'Resume':'Play stems';
- button.disabled=audioBusy||(!trainerAudio?.stems&&!embeddedStems);
+ const playing=audioPlaying();
+ const available=Boolean(trainerAudio?.stems||embeddedStems);
+ // aria-disabled keeps keyboard focus on the button after it is pressed.
+ $('#play-audio').setAttribute('aria-disabled',String(audioBusy||playing||!available));
+ $('#pause-audio').setAttribute('aria-disabled',String(audioBusy||!playing));
+ $('#play-audio span').textContent='Play';
  $('#audio-files').disabled=audioBusy;
 }
 async function audioAction(operation){
@@ -2102,13 +2112,17 @@ $('#audio-files').onchange=event=>{
   await engine.load(files);
   engine.stop();
   $('#audio-dialog').close();
-  notify('64 stems ready. Press Play stems.');
+  notify('64 stems ready. Press Play.');
  });
 };
+$('#pause-audio').onclick=()=>audioAction(async()=>{
+ if(audioPlaying())await trainerAudio.context.suspend();
+});
 $('#play-audio').onclick=()=>audioAction(async()=>{
+ if(audioPlaying())return;
  const engine=audioEngine();
  if(!engine.stems&&embeddedStems){
-  $('#play-audio').textContent='Loading stems…';
+  $('#play-audio span').textContent='Loading…';
   // Resume within the Play gesture before decoding the embedded files.
   await engine.context.resume();
   const files=embeddedStems.map((encoded,index)=>{
@@ -2122,8 +2136,6 @@ $('#play-audio').onclick=()=>audioAction(async()=>{
  if(!engine.sources.length){
   engine.update(state,EQ_FREQUENCIES);
   await engine.start('files');
- }else if(engine.context.state==='running'){
-  await engine.context.suspend();
  }else{
   await engine.context.resume();
  }

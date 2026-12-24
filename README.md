@@ -36,7 +36,7 @@ The self-contained simulator is at `simulator/index.html`. Styles, code, trainin
 To update:
 
 1. Manually replace `simulator/index.html` with the next approved public HTML delivery. Copy only required public companion assets if a future delivery needs them, keeping relative references.
-2. Preserve or re-add the **Lock** link in the simulator header: `<a class="quiet" href="../index.html">Lock</a>`. The simulator also includes a small responsive header adjustment so navigation fits narrow phones.
+2. Preserve or re-add the **Lock** link in the simulator header: `<a class="quiet" href="../index.html">Lock</a>`. The simulator also includes a small responsive header adjustment so navigation fits narrow phones. Also preserve the **Play** and **Pause** buttons below the “Livemix Pro Solo” title; they replace the delivery’s single header control.
 3. Run tests, build, and preview. Check PIN entry, simulator launch, the return link, keyboard/touch controls, and saving/reloading mixes at both preview URLs. Launch is automatic after a valid PIN; no enable flag is needed. The build requires the simulator entry file.
 4. Check compatibility with existing saved mixes. Preserve storage keys unless an approved migration is included. Remove obsolete assets deliberately.
 
