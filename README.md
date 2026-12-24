@@ -7,7 +7,7 @@ A standalone public training website with exactly two pages:
 
 Entering the correct PIN opens the simulator directly. Its **Lock** link returns to the lock screen. Both pages use the supplied Highlands logo and the simulator’s blue training palette. There is no intermediate landing page.
 
-This is an independent browser training simulation with no audio processing or connection to physical equipment.
+This is an independent browser training simulation. It plays bundled practice stems through an in-browser mixer and has no connection to physical equipment.
 
 ## Local preview and build
 
@@ -31,12 +31,12 @@ The PIN is `4700`, configured as a four-digit string in `assets/site-config.js`.
 
 ## Simulator delivery and updates
 
-The self-contained simulator is at `simulator/index.html`. Styles, code, training configuration, logo, and product photo are embedded. There are no companion files or remote runtime dependencies.
+The self-contained simulator is at `simulator/index.html`. Styles, code, training configuration, logo, product photo, and 64 practice audio stems are embedded, making the file about 23 MB. Anyone who can open the public page can extract the stems. There are no companion files or remote runtime dependencies.
 
 To update:
 
 1. Manually replace `simulator/index.html` with the next approved public HTML delivery. Copy only required public companion assets if a future delivery needs them, keeping relative references.
-2. Preserve or re-add the **Lock** link in the simulator header: `<a class="quiet" href="../index.html">Lock</a>`. The simulator also includes a small responsive header adjustment so navigation fits narrow phones.
+2. Preserve or re-add the **Lock** link in the simulator header: `<a class="quiet" href="../index.html">Lock</a>`. The simulator also includes a small responsive header adjustment so navigation fits narrow phones. Also preserve the **Play** and **Pause** buttons below the “Livemix Pro Solo” title; they replace the delivery’s single header control.
 3. Run tests, build, and preview. Check PIN entry, simulator launch, the return link, keyboard/touch controls, and saving/reloading mixes at both preview URLs. Launch is automatic after a valid PIN; no enable flag is needed. The build requires the simulator entry file.
 4. Check compatibility with existing saved mixes. Preserve storage keys unless an approved migration is included. Remove obsolete assets deliberately.
 
@@ -56,6 +56,10 @@ The workflow tests and builds, uploads only `dist/`, and deploys through the `gi
 
 Relative URLs support domain-root and repository-subpath hosting. No analytics, external fonts, backend, or remote runtime services are configured. Builds need only Node.js and this project’s files; CI uses the public GitHub Actions declared in the workflow.
 
+## Cloudflare deployment
+
+The repository is connected to Cloudflare Workers Builds. `wrangler.jsonc` runs the website build and publishes only `dist/`, for both branch previews and production. Cloudflare limits each file to 25 MiB; the simulator is about 22 MiB.
+
 ## Public delivery boundary
 
 Future updates arrive through deliberate manual file transfers. Do not add repository history, research notes, internal documentation, firmware, dumps, manuals, secrets, private links, or machine-specific paths. Review staged changes before committing. All committed content and history are public; ignore rules cannot remove a committed secret. Revoke or rotate accidentally published credentials immediately.
@@ -70,6 +74,7 @@ assets/branding/highlands-logo.svg  Supplied logo for the lock screen
 assets/site.css                    Lock screen styles
 assets/site.js                     PIN validation and direct navigation
 assets/site-config.js              Public training PIN
+wrangler.jsonc                     Cloudflare build and publish settings
 scripts/build.mjs                  Website-only build
 scripts/preview.mjs                Local preview with subpath support
 tests/build.test.mjs               Build, boundary, and delivery checks
