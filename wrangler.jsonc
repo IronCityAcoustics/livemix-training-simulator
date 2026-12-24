@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers Builds publishes only the website build in dist/.
+  "name": "livemix-training-simulator",
+  "compatibility_date": "2026-12-17",
+  "build": { "command": "node scripts/build.mjs" },
+  "assets": { "directory": "./dist" },
+  "observability": { "enabled": true }
+}

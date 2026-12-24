@@ -56,6 +56,10 @@ The workflow tests and builds, uploads only `dist/`, and deploys through the `gi
 
 Relative URLs support domain-root and repository-subpath hosting. No analytics, external fonts, backend, or remote runtime services are configured. Builds need only Node.js and this project’s files; CI uses the public GitHub Actions declared in the workflow.
 
+## Cloudflare deployment
+
+The repository is connected to Cloudflare Workers Builds. `wrangler.jsonc` runs the website build and publishes only `dist/`, for both branch previews and production. Cloudflare limits each file to 25 MiB; the simulator is about 22 MiB.
+
 ## Public delivery boundary
 
 Future updates arrive through deliberate manual file transfers. Do not add repository history, research notes, internal documentation, firmware, dumps, manuals, secrets, private links, or machine-specific paths. Review staged changes before committing. All committed content and history are public; ignore rules cannot remove a committed secret. Revoke or rotate accidentally published credentials immediately.
@@ -70,6 +74,7 @@ assets/branding/highlands-logo.svg  Supplied logo for the lock screen
 assets/site.css                    Lock screen styles
 assets/site.js                     PIN validation and direct navigation
 assets/site-config.js              Public training PIN
+wrangler.jsonc                     Cloudflare build and publish settings
 scripts/build.mjs                  Website-only build
 scripts/preview.mjs                Local preview with subpath support
 tests/build.test.mjs               Build, boundary, and delivery checks
