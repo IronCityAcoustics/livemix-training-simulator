@@ -331,6 +331,9 @@ button:focus-visible,a:focus-visible{outline-color:#a5d7f4}
 .transport-button svg{width:14px;height:14px;fill:currentColor}
 .transport-button:not([aria-disabled="true"]):hover{background:#1d3a4d;border-color:#70bfda}
 .transport-button[aria-disabled="true"]{opacity:.45;cursor:default}
+/* Holding a tile or knob must not select text or open the phone's callout. */
+.device{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.device input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 
 .recording-exit{display:none}
 .recording-view{background:#101418}
@@ -2007,8 +2010,12 @@ function action(a){armTimeout();const [kind,arg,arg2]=a.split(':');const n=Numbe
  case 'unsupported':boundary(arg);return;
 }}
 function asciiName(name){return name.replace(/[^\x20-\x7e]/g,'').slice(0,18);}
-$('#screen').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;if(ui.modal&&!b.closest('.lcd-modal'))return;if(held&&b.dataset.hold){held=false;return;}held=false;action(b.dataset.action);});
-$('#screen').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(!b||ui.modal||ui.page==='mirrormix')return;held=false;const a=b.dataset.action;holdTimer=setTimeout(()=>{held=true;if(b.dataset.hold==='slot'){action('delete-slot:'+a.split(':')[1]);}else if(b.dataset.hold==='group'){ui.group=Number(a.split(':')[1]);if(state.groups[ui.group].members.length){ui.view='expanded';ui.selected=state.groups[ui.group].members[0];render();}else notify('This group is empty. Use Group Setup to assign channels.');}else{ui.selected=Number(a.split(':')[1]);go('detail');}},2000);});
+$('#screen').addEventListener('click',e=>{
+ // Lifting after a hold must not press whatever the new screen put under the finger.
+ if(held&&e.detail){held=false;return;}
+ const b=e.target.closest('[data-action]');if(!b||b.disabled)return;if(ui.modal&&!b.closest('.lcd-modal'))return;held=false;action(b.dataset.action);});
+$('#screen').addEventListener('pointerdown',e=>{held=false;const b=e.target.closest('[data-hold]');if(!b||ui.modal||ui.page==='mirrormix')return;const a=b.dataset.action;holdTimer=setTimeout(()=>{held=true;if(b.dataset.hold==='slot'){action('delete-slot:'+a.split(':')[1]);}else if(b.dataset.hold==='group'){ui.group=Number(a.split(':')[1]);if(state.groups[ui.group].members.length){ui.view='expanded';ui.selected=state.groups[ui.group].members[0];render();}else notify('This group is empty. Use Group Setup to assign channels.');}else{ui.selected=Number(a.split(':')[1]);go('detail');}},2000);});
+$('.device').addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold],[data-knob]'))e.preventDefault();});
 for(const event of ['pointerup','pointercancel','pointerleave'])$('#screen').addEventListener(event,()=>clearTimeout(holdTimer));
 $('#screen').addEventListener('dblclick',e=>{const b=e.target.closest('[data-hold="channel"]');if(b&&!ui.modal&&ui.page==='root'&&state.settings.doubleTap!=='off')action(state.settings.doubleTap);});
 function updateRangeFill(input){const min=Number(input.min)||0,max=Number(input.max)||100;input.style.setProperty('--range-fill',`${(Number(input.value)-min)/(max-min)*100}%`);}
